@@ -140,20 +140,22 @@
 </footer>
 
 <script>
-let count = 0;
-let total = 0;
+(function () {
+  const script = document.createElement("script");
+  script.src = "https://www.chatbase.co/embed.min.js";
+  script.id = "6XXZ_282mxnFRaMA7Iaqo"; // apna correct bot ID
+  script.defer = true;
 
-function buy(name, price) {
-  count++;
-  total += price;
+  script.onload = function () {
+    console.log("Chatbot loaded successfully");
+  };
 
-  document.getElementById("count").innerText = count;
-  document.getElementById("total").innerText = total;
-}
+  script.onerror = function () {
+    console.log("Chatbot failed to load");
+  };
 
-function checkout() {
-  alert("Order placed! Total: ₹" + total);
-}
+  document.body.appendChild(script);
+})();
 </script>
 
 </body>
